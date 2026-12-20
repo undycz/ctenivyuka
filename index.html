@@ -52,7 +52,7 @@ h2{font-size:22px;margin:0 0 12px}
 .mode b{font-size:23px}
 .mode span{color:var(--soft);font-size:16px}
 .mode:nth-child(1){background:light-dark(#fff3c4,#3b3a63)}.mode:nth-child(2){background:light-dark(#dff4ff,#23406b)}
-.mode:nth-child(3){background:light-dark(#ffe1dc,#4b2d5c)}.mode:nth-child(5){background:light-dark(#f1e4ff,#3a2d63)}.mode:nth-child(4){background:light-dark(#e3f8dc,#1f4a4a)}
+.mode:nth-child(3){background:light-dark(#ffe1dc,#4b2d5c)}.mode:nth-child(5){background:light-dark(#f1e4ff,#3a2d63)}.mode:nth-child(6){background:light-dark(#fff3c4,#3b3a63)}.mode:nth-child(7){background:light-dark(#dff4ff,#23406b)}.mode:nth-child(4){background:light-dark(#e3f8dc,#1f4a4a)}
 .meter{height:22px;border:3px solid var(--line);border-radius:99px;background:light-dark(#eef1f8,#151b3d);overflow:hidden;margin:8px 0 14px}
 .meter i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .6s}
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px}
@@ -81,6 +81,14 @@ button.syl{font-size:inherit;line-height:inherit}
 .opt.pic{font-size:clamp(64px,15vw,104px)}
 .opt.wd{letter-spacing:.06em;font-size:clamp(34px,8vw,58px);display:flex;justify-content:center;gap:.12em;flex-wrap:wrap;align-items:center}
 .opt.wd .syl{border-bottom-width:.06em}.opt.good .syl{color:#fff}
+.story{font-weight:700;font-size:clamp(24px,3.6vw,36px);line-height:1.55;letter-spacing:.04em;text-align:left;margin:0 0 12px}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:4px}
+.game:has(.keys) .pic-big{font-size:clamp(70px,14vw,110px)}.game:has(.keys) .slots{margin-bottom:12px;gap:5px}.game:has(.keys) .slot{min-width:min(44px,9vw);height:62px;font-size:32px;border-radius:14px}
+.opts.st .opt.wd{font-size:clamp(22px,4.6vw,38px);min-height:90px}
+.key{background:var(--card);border:3px solid var(--line);border-radius:14px;box-shadow:0 4px 0 var(--line);font-weight:700;font-size:26px;min-height:54px;padding:0}
+.key:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.key.wide{grid-column:span 2;background:light-dark(#ffe1dc,#4b2d5c)}
+.slot.bad{border-color:var(--bad);color:var(--bad);animation:shake .45s}
 .opts.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .opts.one{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .word.sent{font-size:clamp(32px,7vw,62px);gap:.25em .6em;line-height:1.3}
@@ -130,6 +138,10 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
  .center{margin:8px 0}
  .slots{margin:4px 0 14px}.slot{height:min(13vh,84px);min-width:min(9vh,64px);font-size:min(8vh,46px)}
  .tile{min-height:min(15vh,90px);min-width:min(13vh,80px);font-size:min(9vh,50px)}
+ .story{font-size:clamp(20px,4.6vh,32px);line-height:1.45}
+ .keys{grid-template-columns:repeat(11,minmax(0,1fr));gap:5px}.key{min-height:min(8.4vh,50px);font-size:min(4.8vh,26px);border-radius:10px}
+ .game:has(.keys) .pic-big{font-size:min(24vh,140px)}
+ .game:has(.keys) .ask{margin-bottom:4px}.opts.st .opt.wd{font-size:clamp(22px,5.5vh,38px);min-height:min(17vh,110px)}
  .res .stars{font-size:min(12vh,80px)}.res>div:first-child{width:80px!important}.newst{font-size:min(16vh,100px)}
  .hero{grid-template-columns:minmax(0,130px) minmax(0,1fr);margin:0 0 16px}
  .modes{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
@@ -160,6 +172,26 @@ const W={
 const SENT={
 1:[["TO JE KO-ZA.","🐐"],["MÁ-MA MÁ KÁ-VU.","☕"],["TÁ-TA MÁ KO-LO.","🚲"],["TO JE RŮ-ŽE.","🌹"],["ŽÁ-BA SKÁ-ČE.","🐸"],["LA-MA JÍ SE-NO.","🦙"],["MÁ-ME NO-VÉ AU-TO.","🚗"],["VE VO-DĚ JE RY-BA.","🐟"],["MU-CHA LÉ-TÁ.","🪰"],["TO JE MO-JE BO-TA.","👟"],["SO-VA HOU-KÁ.","🦉"],["DÝ-NĚ JE VEL-KÁ.","🎃"],["MÁ-ME SÁ-NĚ.","🛷"],["NA NE-BI JE DU-HA.","🌈"],["PEJ-SEK ŠTĚ-KÁ.","🐶"],["KOČ-KA MŇOU-KÁ.","🐱"]],
 2:[["KRÁ-VA DÁ-VÁ MLÉ-KO.","🐄"],["VE-VER-KA MÁ O-ŘÍ-ŠEK.","🐿️"],["RA-KE-TA LE-TÍ K MĚ-SÍ-CI.","🚀"],["ŽI-RA-FA MÁ DLOU-HÝ KRK.","🦒"],["PRA-SE SE VÁ-LÍ V BLÁ-TĚ.","🐷"],["BE-RU-ŠKA MÁ TEČ-KY.","🐞"],["KRÁL MÁ ZLA-TOU KO-RU-NU.","👑"],["MO-TÝL SE-DÍ NA KVĚ-TI-NĚ.","🦋"],["TUČ-ŇÁK BY-DLÍ NA LE-DU.","🐧"],["BA-LÓN LE-TÍ DO NE-BE.","🎈"],["MÁ-ME RÁ-DI JA-HO-DY.","🍓"],["PA-VOUK PLE-TE SÍŤ.","🕷️"],["DI-NO-SAU-RUS BYL VEL-KÝ.","🦕"],["LO-KO-MO-TI-VA JE-DE PO KO-LE-JÍCH.","🚂"],["LIŠ-KA BĚ-ŽÍ DO LE-SA.","🦊"],["TÁ-TA ŘÍ-DÍ TRAK-TOR.","🚜"]]};
+/* příběhy: [text, [[otázka, [správně, špatně, špatně]], ...]] */
+const STORY={
+1:[["MÁMA JDE DO LESA. V LESE JE LIŠKA. LIŠKA MÁ MALÉ LIŠČE.",[["KDO JDE DO LESA?",["MÁMA","TÁTA","EMA"]],["KDO JE V LESE?",["🦊","🐄","🐟"]]]],
+ ["TOM MÁ PSA. PES SE JMENUJE REX. REX RÁD BĚHÁ.",[["JAK SE JMENUJE PES?",["REX","MAX","TOM"]],["CO MÁ TOM?",["🐶","🐱","🚗"]]]],
+ ["EMA MÁ MÍČ. MÍČ JE ČERVENÝ. EMA HÁZÍ MÍČ TÁTOVI.",[["JAKÝ JE MÍČ?",["ČERVENÝ","MODRÝ","ŽLUTÝ"]],["KOMU HÁZÍ EMA MÍČ?",["TÁTOVI","MÁMĚ","PSOVI"]]]],
+ ["NA LOUCE JE KOZA. KOZA JÍ TRÁVU. PAK JDE SPÁT.",[["KDO JE NA LOUCE?",["🐐","🐷","🦉"]],["CO JÍ KOZA?",["TRÁVU","MASO","DORT"]]]],
+ ["JE ZIMA. VENKU PADÁ SNÍH. DĚTI JEDOU NA SÁNÍCH.",[["CO PADÁ VENKU?",["SNÍH","DÉŠŤ","LISTÍ"]],["NA ČEM JEDOU DĚTI?",["🛷","🚲","🚗"]]]],
+ ["SOVA SEDÍ NA STROMĚ. V NOCI NESPÍ. HOUKÁ HU HU.",[["KDE SEDÍ SOVA?",["NA STROMĚ","NA DOMĚ","VE VODĚ"]],["KDY SOVA NESPÍ?",["V NOCI","RÁNO","V POLEDNE"]]]],
+ ["TÁTA VEZE AUTO. V AUTĚ JE MÁMA A EMA. JEDOU K BABIČCE.",[["KDO VEZE AUTO?",["TÁTA","MÁMA","EMA"]],["KAM JEDOU?",["K BABIČCE","DO ŠKOLY","K MOŘI"]]]],
+ ["ŽÁBA SEDÍ U VODY. VIDÍ MOUCHU. HOP A MOUCHA JE PRYČ.",[["KDO SEDÍ U VODY?",["🐸","🐟","🦙"]],["CO VIDÍ ŽÁBA?",["MOUCHU","RYBU","KOZU"]]]]],
+2:[["DÁŠA A PETR JDOU K MOŘI. PETR STAVÍ HRAD Z PÍSKU. DÁŠA SBÍRÁ MUŠLE. VEČER JEDÍ ZMRZLINU.",[["KAM JDOU DĚTI?",["K MOŘI","DO LESA","DO ŠKOLY"]],["CO STAVÍ PETR?",["HRAD","DŮM","MOST"]],["CO SBÍRÁ DÁŠA?",["MUŠLE","HOUBY","KAMENY"]]]],
+ ["VEVERKA ZRZKA BYDLÍ V DUTÉM STROMĚ. NA PODZIM SBÍRÁ OŘÍŠKY. SCHOVÁ JE NA ZIMU. V ZIMĚ MÁ CO JÍST.",[["KDE BYDLÍ ZRZKA?",["VE STROMĚ","V NOŘE","VE VODĚ"]],["CO SBÍRÁ NA PODZIM?",["OŘÍŠKY","HOUBY","KAMENY"]]]],
+ ["DĚDA MÁ TRAKTOR. TRAKTOR JE ZELENÝ. DĚDA VEZE SENO DO STODOLY. KRÁVY HO PAK SNĚDÍ.",[["JAKÝ JE TRAKTOR?",["ZELENÝ","MODRÝ","ČERVENÝ"]],["KDO SNĚDÍ SENO?",["🐄","🦊","🐧"]]]],
+ ["RAKETA LETÍ DO VESMÍRU. V RAKETĚ SEDÍ KOSMONAUT KAREL. KAREL VIDÍ HVĚZDY A MĚSÍC. POTOM SE VRÁTÍ DOMŮ.",[["KDO SEDÍ V RAKETĚ?",["KAREL","PETR","DĚDA"]],["CO VIDÍ KAREL?",["HVĚZDY","RYBY","KRÁVY"]]]],
+ ["MÁMA PEČE DORT. DÁ DO NĚJ JAHODY A ČOKOLÁDU. DNES MÁ TOMÁŠ NAROZENINY. JE MU SEDM LET.",[["CO PEČE MÁMA?",["DORT","CHLEBA","BUCHTY"]],["KOLIK LET JE TOMÁŠOVI?",["SEDM","PĚT","DESET"]]]],
+ ["TUČŇÁK PEPA BYDLÍ NA LEDU. UMÍ SKVĚLE PLAVAT. LOVÍ RYBY V MOŘI. LÉTAT ALE NEUMÍ.",[["CO LOVÍ PEPA?",["RYBY","MYŠI","BROUKY"]],["CO PEPA NEUMÍ?",["LÉTAT","PLAVAT","CHODIT"]]]],
+ ["V NOCI SVÍTÍ MĚSÍC. KOČKA MICKA JDE NA LOV. POD STROMEM CHYTÍ MYŠ. RÁNO SPÍ NA POLŠTÁŘI.",[["KDO JDE NA LOV?",["🐱","🐶","🦉"]],["CO CHYTÍ MICKA?",["MYŠ","RYBU","PTÁKA"]],["KDE RÁNO SPÍ?",["NA POLŠTÁŘI","NA STROMĚ","VE VODĚ"]]]],
+ ["VLAK JEDE DO PRAHY. VE VLAKU SEDÍ BABIČKA. VEZE KOŠÍK S JABLKY. V PRAZE NA NI ČEKÁ VNUK JAKUB.",[["KAM JEDE VLAK?",["DO PRAHY","DO BRNA","K MOŘI"]],["CO VEZE BABIČKA?",["JABLKA","HRUŠKY","DORT"]],["KDO ČEKÁ NA BABIČKU?",["JAKUB","DĚDA","PETR"]]]]]};
+const KEYS="A Á B C Č D Ď E É Ě F G H CH I Í J K L M N Ň O Ó P R Ř S Š T Ť U Ú Ů V Y Ý Z Ž".split(" ");
+const isPic=s=>/\p{Extended_Pictographic}/u.test(s);
 const STK=["🦊","🐼","🐨","🦁","🐯","🐸","🐵","🦄","🐙","🦖","🐳","🦔","🐢","🦩","🐝","🦒","🐧","🦋","🐬","🦉","🐞","🐿️","🦜","🐘","🐻","🐰","🐹","🦭","🐠","🦚"];
 const STEP=30, ROUND=8;
 const PRAISE=["Výborně!","Super!","Bezva!","Paráda!","Skvělé!","Jsi šikula!","Hurá!","Přesně tak!"];
@@ -168,7 +200,9 @@ const MODES={
  read:{ic:"🖼️",t:"Přečti a ukaž",d:"Přečti slovo a ťukni na obrázek."},
  build:{ic:"🧩",t:"Slož slovo",d:"Poskládej slovo z písmen."},
  aloud:{ic:"🗣️",t:"Čtu nahlas",d:"Přečti slovo nahlas, rodič potvrdí."},
- sent:{ic:"📜",t:"Čtu věty",d:"Přečti krátkou větu a ťukni na obrázek."}};
+ sent:{ic:"📜",t:"Čtu věty",d:"Přečti krátkou větu a ťukni na obrázek."},
+ story:{ic:"📚",t:"Příběhy",d:"Přečti krátký příběh a odpověz na otázky."},
+ write:{ic:"✏️",t:"Píšu slovo",d:"Napiš slovo k obrázku na klávesnici."}};
 
 const $=s=>document.querySelector(s), app=$("#app");
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -238,12 +272,14 @@ const letters=w=>w.match(/CH|./gu);
 const pool=()=>W[S.level].map(([s,e])=>{const w=s.replace(/-/g,"");return{syl:letters(w),e,w}});
 function makeTasks(mode){
  if(mode==="listen")return Array.from({length:ROUND},listenTask);
+ if(mode==="story"){const out=[];for(const[txt,qs]of shuffle(STORY[S.level]).slice(0,3))for(const[q,o]of qs)out.push({type:"story",txt,q,a:o[0],opts:shuffle(o)});return out}
  if(mode==="sent"){const sp=SENT[S.level];return shuffle(sp).slice(0,ROUND).map(([s,e])=>({type:"sent",s:s.split(" ").map(x=>x.split("-")),e,opts:shuffle([e,...shuffle(sp.map(x=>x[1]).filter(x=>x!==e)).slice(0,S.level>1?3:2)])}))}
  const all=pool(),deck=shuffle(all).slice(0,ROUND);
  return deck.map(w=>{
   if(mode==="find"){const n=S.level>1?4:3,seen=new Set([w.w]),opts=[w.syl];
    for(let k=0;opts.length<n&&k<200;k++){const m=mutate(w.syl),j=m.join("");if(!seen.has(j)){seen.add(j);opts.push(m)}}
    return{type:"find",w,opts:shuffle(opts)}}
+  if(mode==="write")return{type:"write",w,typed:[],hint:0};
   if(mode==="read")return{type:"read",w,opts:shuffle([w,...shuffle(all.filter(x=>x.e!==w.e)).slice(0,S.level>1?3:2)])};
   if(mode==="build"){
    let tiles=w.syl.map((s,i)=>({s,i}));
@@ -305,6 +341,13 @@ function show(){
   <div class="parent"><button class="tiny" data-act="peek">Pro rodiče</button></div>`;
  if(t.type==="find")body=`<div class="gq"><div class="pic-big">${t.w.e}</div><p class="ask">Které slovo patří k obrázku?</p></div>
   <div class="ga"><div class="opts one">${t.opts.map(o=>`<button class="opt wd" data-pick="${o.join("")}">${fmt(o.join(""))}</button>`).join("")}</div></div>`;
+ if(t.type==="story")body=`<div class="gq"><div class="story">${t.txt}</div></div>
+  <div class="ga"><p class="ask">${t.q}</p><div class="opts st ${t.opts.some(isPic)?"":"one"}">${t.opts.map(o=>`<button class="opt ${isPic(o)?"pic":"wd"}" data-pick="${o}">${o}</button>`).join("")}</div></div>`;
+ if(t.type==="write")body=`<div class="gq"><div class="pic-big">${t.w.e}</div>
+  <div class="center"><button class="btn yel" data-act="again">🔊 Co to je?</button><button class="btn" data-act="hint">💡 Nápověda</button></div></div>
+  <div class="ga"><p class="ask">Napiš, co je na obrázku</p>
+  <div class="slots">${t.w.syl.map((_,i)=>`<div class="slot" id="slot${i}"></div>`).join("")}</div>
+  <div class="keys">${KEYS.map(k=>`<button class="key" data-key="${k}">${k}</button>`).join("")}<button class="key wide" data-act="bksp" aria-label="Smazat">⌫</button></div></div>`;
  if(t.type==="sent")body=`<div class="gq"><p class="ask">Přečti větu. Co k ní patří?</p>${sentHTML(t.s)}</div>
   <div class="ga"><div class="opts${t.opts.length===4?" n4":""}">${t.opts.map(o=>`<button class="opt pic" data-pick="${o}" aria-label="obrázek">${o}</button>`).join("")}</div></div>`;
  if(t.type==="read")body=`<div class="gq"><p class="ask">Přečti slovo. Co to je?</p>${sylHTML(t.w.syl)}</div>
@@ -380,6 +423,20 @@ document.addEventListener("click",e=>{
   if(t.type==="listen"){if(b.dataset.pick===t.ans)correct(b,t.ans);else{wrong(b);setTimeout(()=>say(t.ans),600)}}
   if(t.type==="read"||t.type==="find"){if(b.dataset.pick===t.w.w)correct(b,t.w.w);else wrong(b)}
   if(t.type==="sent"){if(b.dataset.pick===t.e)correct(b,null);else wrong(b)}
+  if(t.type==="story"){if(b.dataset.pick===t.a)correct(b,null);else wrong(b)}
+  return}
+ if(t.type==="write"&&(b.dataset.key||a==="bksp"||a==="hint")){
+  const n=t.w.syl.length;
+  if(a==="bksp"){if(t.typed.length>t.hint)t.typed.pop();sfx.tap()}
+  else if(a==="hint"){let k=0;while(k<t.typed.length&&t.typed[k]===t.w.syl[k])k++;t.typed=t.w.syl.slice(0,k+1);t.hint=t.typed.length;G.tries=Math.max(G.tries,1);sfx.put()}
+  else if(t.typed.length<n){t.typed.push(b.dataset.key);sfx.tap()}
+  for(let i=0;i<n;i++){const s=$("#slot"+i);s.textContent=t.typed[i]||"";s.classList.toggle("full",!!t.typed[i]);s.classList.remove("bad")}
+  if(t.typed.length===n){
+   if(t.typed.join("")===t.w.w){G.lock=true;setTimeout(()=>{G.lock=false;correct(null,t.w.w)},300)}
+   else{G.tries++;sfx.bad();const k=t.typed.findIndex((x,i)=>x!==t.w.syl[i]);
+    for(let i=k;i<n;i++)$("#slot"+i).classList.add("bad");
+    praise("Skoro! Červená písmena oprav.","var(--soft)");G.lock=true;
+    setTimeout(()=>{G.lock=false;t.typed=t.typed.slice(0,k);for(let i=k;i<n;i++){const s=$("#slot"+i);s.textContent="";s.classList.remove("full","bad")}},1100)}}
   return}
  if(b.dataset.tile){
   const j=+b.dataset.tile,x=t.tiles[j],pos=t.got.length;

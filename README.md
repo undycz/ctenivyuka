@@ -11,6 +11,8 @@
 - **Slož slovo:** dítě skládá slovo z písmen (CH je jedno písmeno).
 - **Čtu nahlas:** dítě přečte slovo rodiči a ten potvrdí, že je přečtené.
 - **Čtu věty:** dítě přečte krátkou větu a vybere obrázek.
+- **Příběhy:** dítě přečte krátký příběh na 3–4 věty a odpoví na otázky k němu.
+- **Píšu slovo:** dítě napíše slovo k obrázku na klávesnici s velkými písmeny. Tlačítko Nápověda doplní další písmeno.
 
 Hra má dvě úrovně: lehčí s krátkými slovy a těžší s delšími slovy. Za odpovědi dítě dostává hvězdičky a sbírá nálepky. Po správné odpovědi zazní celé slovo (`hlas.mp3`).
 Postup se ukládá v prohlížeči (localStorage).
