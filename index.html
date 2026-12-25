@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Čtecí louka</title>
-<meta name="claude:search" content="Česká hra na učení čtení genetickou metodou pro malé děti. Dítě čte celá slova a krátké věty velkými tiskacími písmeny, hledá správně napsané slovo k obrázku, skládá slova z písmen a čte nahlas. Sbírá hvězdičky a nálepky, hra má zvuky a českou výslovnost slov. Barevná louka se sovou.">
+<meta name="claude:search" content="Česká hra na učení čtení genetickou metodou pro malé děti. Dítě čte celá slova, krátké věty a příběhy velkými tiskacími písmeny, hledá správně napsané slovo k obrázku, skládá a píše slova z písmen, doplňuje slova do vět a rozhoduje, jestli je věta pravdivá. Sbírá hvězdičky a nálepky, hra má zvuky, animace a českou výslovnost slov. Barevná louka se sovou.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@ main{max-width:1000px;margin:0 auto;padding:0 16px 120px}
 .bubble small{display:block;font-weight:400;font-size:17px;color:var(--soft);margin-top:6px}
 h2{font-size:22px;margin:0 0 12px}
 .seg{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-.seg button{flex:1 1 200px;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:700;min-height:56px;box-shadow:0 4px 0 var(--line)}
+.seg button{flex:1 1 220px;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:700;min-height:56px;box-shadow:0 4px 0 var(--line)}
 .seg button[aria-pressed=true]{background:var(--acc);color:#1d2440}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:28px}
 .mode{text-align:left;background:var(--card);border:4px solid var(--line);border-radius:26px;padding:18px;box-shadow:0 7px 0 var(--line);display:flex;flex-direction:column;gap:6px;min-height:170px;transition:transform .1s}
@@ -127,7 +127,7 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
  main{padding-bottom:12px}
  .top{margin:0 0 10px}.top .btn{min-height:44px;padding:4px 14px}.dots i{width:18px;height:18px}
  .game{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px 28px;align-items:center;padding:18px 24px}
- .game .praise{grid-column:1/-1;min-height:40px;margin:0;font-size:clamp(22px,5vh,34px)}
+ .game .prow{grid-column:1/-1;min-height:46px;margin:0}.game .praise{font-size:clamp(22px,5vh,34px)}.mowl{width:min(9vh,48px)}
  .ask{font-size:clamp(20px,4.6vh,28px);margin:0 0 8px}
  .pic-big{font-size:min(30vh,170px)}
  .qpic{width:min(38vh,220px);font-size:min(14vh,80px);margin:0 auto}.qpic.show{font-size:min(26vh,150px)}
@@ -147,6 +147,38 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
  .modes{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
  .mode{min-height:140px}
 }
+/* animace */
+.lids{transform-box:fill-box;transform-origin:center;transform:scaleY(0);animation:blink 5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+.hero svg{animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+.mode{animation:popin .45s calc(var(--i,0)*55ms) backwards}
+@keyframes popin{from{opacity:0;transform:scale(.7) translateY(18px)}to{opacity:1;transform:none}}
+.card.game{animation:slidein .35s ease-out backwards}
+@keyframes slidein{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:none}}
+.ga .opt:not(.bad):not(.good),.tile:not(.bad):not(.used){animation:popin .4s backwards}
+.opts>:nth-child(2),.tiles>:nth-child(2){animation-delay:.07s}.opts>:nth-child(3),.tiles>:nth-child(3){animation-delay:.14s}
+.opts>:nth-child(4),.tiles>:nth-child(4){animation-delay:.21s}.tiles>:nth-child(n+5){animation-delay:.28s}
+.opt.good{animation:bounce .6s}
+@keyframes bounce{0%{transform:scale(1)}35%{transform:scale(1.12)}65%{transform:scale(.95)}100%{transform:scale(1)}}
+.slot.full{animation:pop .3s}.slot.full.bad{animation:shake .45s}
+.prow{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px;min-height:64px}
+.prow .praise{min-height:0;margin:0}
+.mowl{width:58px;flex:none;transform-origin:50% 100%}
+.mowl.hop{animation:hop .7s}.mowl.nope{animation:nope .6s}
+@keyframes hop{30%{transform:translateY(-22px) rotate(-8deg)}60%{transform:translateY(0) rotate(6deg)}80%{transform:translateY(-6px)}100%{transform:none}}
+@keyframes nope{20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-7deg)}80%{transform:rotate(4deg)}100%{transform:none}}
+.fly{position:fixed;z-index:9;font-size:38px;pointer-events:none;left:0;top:0}
+.stars span{display:inline-block;animation:starin .6s backwards}.stars span:nth-child(2){animation-delay:.25s}.stars span:nth-child(3){animation-delay:.5s}
+@keyframes starin{from{opacity:0;transform:scale(0) rotate(-200deg)}to{opacity:1;transform:none}}
+.newst{animation:spinin 1s .9s backwards}
+@keyframes spinin{from{opacity:0;transform:scale(0) rotate(360deg)}70%{transform:scale(1.25)}to{opacity:1;transform:none}}
+/* nová cvičení */
+.opts.yn{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt.yes{background:light-dark(#dcf7e3,#1f4a3a)}.opt.no{background:light-dark(#ffe1dc,#4b2d3c)}
+.blank{display:inline-block;min-width:3.2em;border-bottom:.08em solid var(--acc);text-align:center}
+.blank.filled{color:var(--ok);border-color:var(--ok);animation:pop .4s}
+.mode:nth-child(8){background:light-dark(#ffe1dc,#4b2d5c)}.mode:nth-child(9){background:light-dark(#e3f8dc,#1f4a4a)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -164,45 +196,67 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 <div id="fx"></div>
 <script>
 {
-const OWL=`<svg viewBox="0 0 140 160" aria-hidden="true"><path d="M30 40 18 8 52 30Z M110 40 122 8 88 30Z" fill="#8a5530"/><ellipse cx="70" cy="92" rx="56" ry="62" fill="#a86b3c"/><ellipse cx="70" cy="108" rx="34" ry="40" fill="#f6dfb8"/><path d="M50 98q6 6 12 0M66 112q6 6 12 0M50 124q6 6 12 0M78 98q6 6 12 0M82 124q6 6 12 0" stroke="#d9b07c" stroke-width="3" fill="none"/><circle cx="46" cy="62" r="24" fill="#fff" stroke="#1d2440" stroke-width="4"/><circle cx="94" cy="62" r="24" fill="#fff" stroke="#1d2440" stroke-width="4"/><circle cx="50" cy="64" r="11" fill="#1d2440"/><circle cx="90" cy="64" r="11" fill="#1d2440"/><circle cx="54" cy="60" r="4" fill="#fff"/><circle cx="94" cy="60" r="4" fill="#fff"/><path d="M62 80h16l-8 14z" fill="#ff9f1c" stroke="#1d2440" stroke-width="3" stroke-linejoin="round"/><path d="M18 96q-10 30 14 44M122 96q10 30-14 44" stroke="#8a5530" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M50 150v8M58 150v8M82 150v8M90 150v8" stroke="#ff9f1c" stroke-width="6" stroke-linecap="round"/><path d="M28 34q14-10 30 2" stroke="#1d2440" stroke-width="0" fill="none"/></svg>`;
+const OWL=`<svg viewBox="0 0 140 160" aria-hidden="true"><path d="M30 40 18 8 52 30Z M110 40 122 8 88 30Z" fill="#8a5530"/><ellipse cx="70" cy="92" rx="56" ry="62" fill="#a86b3c"/><ellipse cx="70" cy="108" rx="34" ry="40" fill="#f6dfb8"/><path d="M50 98q6 6 12 0M66 112q6 6 12 0M50 124q6 6 12 0M78 98q6 6 12 0M82 124q6 6 12 0" stroke="#d9b07c" stroke-width="3" fill="none"/><circle cx="46" cy="62" r="24" fill="#fff" stroke="#1d2440" stroke-width="4"/><circle cx="94" cy="62" r="24" fill="#fff" stroke="#1d2440" stroke-width="4"/><circle cx="50" cy="64" r="11" fill="#1d2440"/><circle cx="90" cy="64" r="11" fill="#1d2440"/><circle cx="54" cy="60" r="4" fill="#fff"/><circle cx="94" cy="60" r="4" fill="#fff"/><g class="lids"><circle cx="46" cy="62" r="26" fill="#a86b3c"/><circle cx="94" cy="62" r="26" fill="#a86b3c"/></g><path d="M62 80h16l-8 14z" fill="#ff9f1c" stroke="#1d2440" stroke-width="3" stroke-linejoin="round"/><path d="M18 96q-10 30 14 44M122 96q10 30-14 44" stroke="#8a5530" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M50 150v8M58 150v8M82 150v8M90 150v8" stroke="#ff9f1c" stroke-width="6" stroke-linecap="round"/><path d="M28 34q14-10 30 2" stroke="#1d2440" stroke-width="0" fill="none"/></svg>`;
 
 const W={
-1:[["RY-BA","🐟"],["KO-ZA","🐐"],["RU-KA","✋"],["NO-HA","🦵"],["LA-MA","🦙"],["VO-DA","💧"],["KÁ-VA","☕"],["SO-VA","🦉"],["KO-LO","🚲"],["PE-RO","🪶"],["RŮ-ŽE","🌹"],["BO-TA","👟"],["AU-TO","🚗"],["DÝ-NĚ","🎃"],["LU-PA","🔍"],["VÍ-LA","🧚"],["MU-CHA","🪰"],["ŽÁ-BA","🐸"],["SÁ-NĚ","🛷"],["PI-LA","🪚"],["LO-DĚ","⛵"],["VĚ-ŽE","🗼"],["MÍ-SA","🥣"],["KO-NĚ","🐎"],["HO-RA","⛰️"],["DU-HA","🌈"],["NO-TY","🎵"],["MO-ŘE","🌊"]],
-2:[["KO-RU-NA","👑"],["JA-HO-DA","🍓"],["HO-DI-NY","🕰️"],["ŽI-RA-FA","🦒"],["RA-KE-TA","🚀"],["ČE-PI-CE","🧢"],["BA-NÁN","🍌"],["ME-LOUN","🍉"],["DO-MEK","🏠"],["KO-NÍK","🐴"],["MĚ-SÍC","🌙"],["KRÁ-VA","🐄"],["PRA-SE","🐷"],["KNI-HA","📖"],["ZE-BRA","🦓"],["BU-BEN","🥁"],["MO-TÝL","🦋"],["PE-NÍ-ZE","💰"],["VE-VER-KA","🐿️"],["BE-RU-ŠKA","🐞"],["TE-LE-FON","☎️"],["BA-LÓN","🎈"],["DI-NO-SAU-RUS","🦕"],["PA-VOUK","🕷️"],["TUČ-ŇÁK","🐧"],["SLU-NÍČ-KO","☀️"],["KOČ-KA","🐱"],["PEJ-SEK","🐶"],["MYŠ-KA","🐭"],["LIŠ-KA","🦊"],["LO-KO-MO-TI-VA","🚂"],["KO-ŠI-LE","👕"],["KÁ-MEN","🪨"],["KO-LO-BĚŽ-KA","🛴"],["PA-POU-ŠEK","🦜"],["TRAK-TOR","🚜"],["LE-TA-DLO","✈️"],["O-KUR-KA","🥒"],["PO-ME-RANČ","🍊"],["ČO-KO-LÁ-DA","🍫"]]};
+0:[["PES","🐶"],["LES","🌲"],["OKO","👁️"],["MÍČ","⚽"],["DŮM","🏠"],["SÝR","🧀"],["LEV","🦁"],["VLK","🐺"],["NOS","👃"],["UCHO","👂"],["MÁMA","👩"],["TÁTA","👨"],["AUTO","🚗"],["VODA","💧"],["RYBA","🐟"],["KOZA","🐐"],["SOVA","🦉"],["LAMA","🦙"],["DORT","🎂"],["ZUB","🦷"],["KLÍČ","🔑"],["HAD","🐍"],["MRAK","☁️"],["LOĎ","⛵"],["KOST","🦴"],["SLON","🐘"],["ŠÁLA","🧣"],["MLÉKO","🥛"]],
+1:[["RY-BA","🐟"],["KO-ZA","🐐"],["RU-KA","✋"],["NO-HA","🦵"],["LA-MA","🦙"],["VO-DA","💧"],["KÁ-VA","☕"],["SO-VA","🦉"],["KO-LO","🚲"],["PE-RO","🪶"],["RŮ-ŽE","🌹"],["BO-TA","👟"],["AU-TO","🚗"],["DÝ-NĚ","🎃"],["LU-PA","🔍"],["VÍ-LA","🧚"],["MU-CHA","🪰"],["ŽÁ-BA","🐸"],["SÁ-NĚ","🛷"],["PI-LA","🪚"],["LOĎ-KA","⛵"],["VĚ-ŽE","🗼"],["MÍ-SA","🥣"],["KŮŇ","🐎"],["HO-RA","⛰️"],["DU-HA","🌈"],["NO-TY","🎵"],["MO-ŘE","🌊"]],
+2:[["KO-RU-NA","👑"],["JA-HO-DA","🍓"],["HO-DI-NY","🕰️"],["ŽI-RA-FA","🦒"],["RA-KE-TA","🚀"],["ČE-PI-CE","🧢"],["BA-NÁN","🍌"],["ME-LOUN","🍉"],["DO-MEK","🏠"],["KO-NÍK","🐴"],["MĚ-SÍC","🌙"],["KRÁ-VA","🐄"],["PRA-SE","🐷"],["KNI-HA","📖"],["ZE-BRA","🦓"],["BU-BEN","🥁"],["MO-TÝL","🦋"],["PE-NÍ-ZE","💰"],["VE-VER-KA","🐿️"],["BE-RU-ŠKA","🐞"],["TE-LE-FON","☎️"],["BA-LÓ-NEK","🎈"],["DI-NO-SAU-RUS","🦕"],["PA-VOUK","🕷️"],["TUČ-ŇÁK","🐧"],["SLU-NÍČ-KO","☀️"],["KOČ-KA","🐱"],["PEJ-SEK","🐶"],["MYŠ-KA","🐭"],["LIŠ-KA","🦊"],["LO-KO-MO-TI-VA","🚂"],["KO-ŠI-LE","👕"],["KÁ-MEN","🪨"],["KO-LO-BĚŽ-KA","🛴"],["PA-POU-ŠEK","🦜"],["TRAK-TOR","🚜"],["LE-TA-DLO","✈️"],["O-KUR-KA","🥒"],["PO-ME-RANČ","🍊"],["ČO-KO-LÁ-DA","🍫"]]};
 const SENT={
+0:[["TO JE PES.","🐶"],["MÁMA MÁ MÍČ.","⚽"],["TÁTA MÁ AUTO.","🚗"],["LEV SPÍ.","🦁"],["TO JE MŮJ DŮM.","🏠"],["HAD SYČÍ.","🐍"],["RYBA PLAVE.","🐟"],["SOVA HOUKÁ.","🦉"],["MÁMA PEČE DORT.","🎂"],["EMA JÍ SÝR.","🧀"],["VLK VYJE.","🐺"],["TO JE KLÍČ.","🔑"],["KOZA MEČÍ.","🐐"],["PADÁ SNÍH.","❄️"],["SVÍTÍ SLUNCE.","☀️"],["TÁTA PIJE KÁVU.","☕"],["LOĎ PLUJE.","⛵"],["SLON JE VELKÝ.","🐘"]],
 1:[["TO JE KO-ZA.","🐐"],["MÁ-MA MÁ KÁ-VU.","☕"],["TÁ-TA MÁ KO-LO.","🚲"],["TO JE RŮ-ŽE.","🌹"],["ŽÁ-BA SKÁ-ČE.","🐸"],["LA-MA JÍ SE-NO.","🦙"],["MÁ-ME NO-VÉ AU-TO.","🚗"],["VE VO-DĚ JE RY-BA.","🐟"],["MU-CHA LÉ-TÁ.","🪰"],["TO JE MO-JE BO-TA.","👟"],["SO-VA HOU-KÁ.","🦉"],["DÝ-NĚ JE VEL-KÁ.","🎃"],["MÁ-ME SÁ-NĚ.","🛷"],["NA NE-BI JE DU-HA.","🌈"],["PEJ-SEK ŠTĚ-KÁ.","🐶"],["KOČ-KA MŇOU-KÁ.","🐱"]],
-2:[["KRÁ-VA DÁ-VÁ MLÉ-KO.","🐄"],["VE-VER-KA MÁ O-ŘÍ-ŠEK.","🐿️"],["RA-KE-TA LE-TÍ K MĚ-SÍ-CI.","🚀"],["ŽI-RA-FA MÁ DLOU-HÝ KRK.","🦒"],["PRA-SE SE VÁ-LÍ V BLÁ-TĚ.","🐷"],["BE-RU-ŠKA MÁ TEČ-KY.","🐞"],["KRÁL MÁ ZLA-TOU KO-RU-NU.","👑"],["MO-TÝL SE-DÍ NA KVĚ-TI-NĚ.","🦋"],["TUČ-ŇÁK BY-DLÍ NA LE-DU.","🐧"],["BA-LÓN LE-TÍ DO NE-BE.","🎈"],["MÁ-ME RÁ-DI JA-HO-DY.","🍓"],["PA-VOUK PLE-TE SÍŤ.","🕷️"],["DI-NO-SAU-RUS BYL VEL-KÝ.","🦕"],["LO-KO-MO-TI-VA JE-DE PO KO-LE-JÍCH.","🚂"],["LIŠ-KA BĚ-ŽÍ DO LE-SA.","🦊"],["TÁ-TA ŘÍ-DÍ TRAK-TOR.","🚜"]]};
+2:[["KRÁ-VA DÁ-VÁ MLÉ-KO.","🐄"],["VE-VER-KA MÁ O-ŘÍ-ŠEK.","🐿️"],["RA-KE-TA LE-TÍ K MĚ-SÍ-CI.","🚀"],["ŽI-RA-FA MÁ DLOU-HÝ KRK.","🦒"],["PRA-SE SE VÁ-LÍ V BLÁ-TĚ.","🐷"],["BE-RU-ŠKA MÁ TEČ-KY.","🐞"],["KRÁL MÁ ZLA-TOU KO-RU-NU.","👑"],["MO-TÝL SE-DÍ NA KVĚ-TI-NĚ.","🦋"],["TUČ-ŇÁK BY-DLÍ NA LE-DU.","🐧"],["BA-LÓ-NEK LE-TÍ VY-SO-KO.","🎈"],["MÁ-ME RÁ-DI JA-HO-DY.","🍓"],["PA-VOUK PLE-TE SÍŤ.","🕷️"],["DI-NO-SAU-RUS BYL VEL-KÝ.","🦕"],["LO-KO-MO-TI-VA JE-DE PO KO-LE-JÍCH.","🚂"],["LIŠ-KA BĚ-ŽÍ DO LE-SA.","🦊"],["TÁ-TA ŘÍ-DÍ TRAK-TOR.","🚜"]]};
 /* příběhy: [text, [[otázka, [správně, špatně, špatně]], ...]] */
 const STORY={
-1:[["MÁMA JDE DO LESA. V LESE JE LIŠKA. LIŠKA MÁ MALÉ LIŠČE.",[["KDO JDE DO LESA?",["MÁMA","TÁTA","EMA"]],["KDO JE V LESE?",["🦊","🐄","🐟"]]]],
+0:[["TO JE PES REX. REX MÁ MÍČ.",[["KDO MÁ MÍČ?",["REX","MÁMA","TOM"]],["CO MÁ REX?",["⚽","🧀","🔑"]]]],
+ ["MÁMA PEČE DORT. DORT JE PRO EMU.",[["CO PEČE MÁMA?",["🎂","🐟","🚗"]],["PRO KOHO JE DORT?",["PRO EMU","PRO TÁTU","PRO PSA"]]]],
+ ["V LESE JE VLK. VLK VYJE.",[["KDO JE V LESE?",["🐺","🐟","🐐"]],["CO DĚLÁ VLK?",["VYJE","SPÍ","PLAVE"]]]],
+ ["TÁTA MÁ AUTO. AUTO JE MODRÉ.",[["KDO MÁ AUTO?",["TÁTA","MÁMA","EMA"]],["JAKÉ JE AUTO?",["MODRÉ","ČERVENÉ","ŽLUTÉ"]]]],
+ ["SOVA SEDÍ NA STROMĚ. SOVA HOUKÁ.",[["KDE SEDÍ SOVA?",["NA STROMĚ","NA DOMĚ","VE VODĚ"]],["KDO HOUKÁ?",["🦉","🐶","🐟"]]]],
+ ["RYBA PLAVE VE VODĚ. RYBA JE MALÁ.",[["KDE PLAVE RYBA?",["VE VODĚ","V LESE","NA STROMĚ"]],["JAKÁ JE RYBA?",["MALÁ","VELKÁ","HORKÁ"]]]],
+ ["EMA MÁ KOČKU. KOČKA PIJE MLÉKO.",[["CO MÁ EMA?",["🐱","🐶","🐟"]],["CO PIJE KOČKA?",["MLÉKO","VODU","KÁVU"]]]],
+ ["PADÁ SNÍH. TOM STAVÍ SNĚHULÁKA.",[["CO STAVÍ TOM?",["⛄","🏠","🚗"]],["CO PADÁ?",["SNÍH","DÉŠŤ","LISTÍ"]]]]],
+1:[["MÁMA JDE DO LESA. V LESE JE LIŠKA. LIŠKA MÁ MLÁĎATA.",[["KDO JDE DO LESA?",["MÁMA","TÁTA","EMA"]],["KDO JE V LESE?",["🦊","🐄","🐟"]]]],
  ["TOM MÁ PSA. PES SE JMENUJE REX. REX RÁD BĚHÁ.",[["JAK SE JMENUJE PES?",["REX","MAX","TOM"]],["CO MÁ TOM?",["🐶","🐱","🚗"]]]],
  ["EMA MÁ MÍČ. MÍČ JE ČERVENÝ. EMA HÁZÍ MÍČ TÁTOVI.",[["JAKÝ JE MÍČ?",["ČERVENÝ","MODRÝ","ŽLUTÝ"]],["KOMU HÁZÍ EMA MÍČ?",["TÁTOVI","MÁMĚ","PSOVI"]]]],
  ["NA LOUCE JE KOZA. KOZA JÍ TRÁVU. PAK JDE SPÁT.",[["KDO JE NA LOUCE?",["🐐","🐷","🦉"]],["CO JÍ KOZA?",["TRÁVU","MASO","DORT"]]]],
- ["JE ZIMA. VENKU PADÁ SNÍH. DĚTI JEDOU NA SÁNÍCH.",[["CO PADÁ VENKU?",["SNÍH","DÉŠŤ","LISTÍ"]],["NA ČEM JEDOU DĚTI?",["🛷","🚲","🚗"]]]],
- ["SOVA SEDÍ NA STROMĚ. V NOCI NESPÍ. HOUKÁ HU HU.",[["KDE SEDÍ SOVA?",["NA STROMĚ","NA DOMĚ","VE VODĚ"]],["KDY SOVA NESPÍ?",["V NOCI","RÁNO","V POLEDNE"]]]],
- ["TÁTA VEZE AUTO. V AUTĚ JE MÁMA A EMA. JEDOU K BABIČCE.",[["KDO VEZE AUTO?",["TÁTA","MÁMA","EMA"]],["KAM JEDOU?",["K BABIČCE","DO ŠKOLY","K MOŘI"]]]],
- ["ŽÁBA SEDÍ U VODY. VIDÍ MOUCHU. HOP A MOUCHA JE PRYČ.",[["KDO SEDÍ U VODY?",["🐸","🐟","🦙"]],["CO VIDÍ ŽÁBA?",["MOUCHU","RYBU","KOZU"]]]]],
+ ["JE ZIMA. VENKU PADÁ SNÍH. DĚTI JEZDÍ NA SÁŇKÁCH.",[["CO PADÁ VENKU?",["SNÍH","DÉŠŤ","LISTÍ"]],["NA ČEM JEZDÍ DĚTI?",["🛷","🚲","🚗"]]]],
+ ["SOVA SEDÍ NA STROMĚ. V NOCI NESPÍ. HOUKÁ: HU, HU.",[["KDE SEDÍ SOVA?",["NA STROMĚ","NA DOMĚ","VE VODĚ"]],["KDY SOVA NESPÍ?",["V NOCI","RÁNO","V POLEDNE"]]]],
+ ["TÁTA ŘÍDÍ AUTO. V AUTĚ SEDÍ MÁMA A EMA. JEDOU K BABIČCE.",[["KDO ŘÍDÍ AUTO?",["TÁTA","MÁMA","EMA"]],["KAM JEDOU?",["K BABIČCE","DO ŠKOLY","K MOŘI"]]]],
+ ["ŽÁBA SEDÍ U VODY. VIDÍ MOUCHU. HOP! A MOUCHA JE PRYČ.",[["KDO SEDÍ U VODY?",["🐸","🐟","🦙"]],["CO VIDÍ ŽÁBA?",["MOUCHU","RYBU","KOZU"]]]]],
 2:[["DÁŠA A PETR JDOU K MOŘI. PETR STAVÍ HRAD Z PÍSKU. DÁŠA SBÍRÁ MUŠLE. VEČER JEDÍ ZMRZLINU.",[["KAM JDOU DĚTI?",["K MOŘI","DO LESA","DO ŠKOLY"]],["CO STAVÍ PETR?",["HRAD","DŮM","MOST"]],["CO SBÍRÁ DÁŠA?",["MUŠLE","HOUBY","KAMENY"]]]],
  ["VEVERKA ZRZKA BYDLÍ V DUTÉM STROMĚ. NA PODZIM SBÍRÁ OŘÍŠKY. SCHOVÁ JE NA ZIMU. V ZIMĚ MÁ CO JÍST.",[["KDE BYDLÍ ZRZKA?",["VE STROMĚ","V NOŘE","VE VODĚ"]],["CO SBÍRÁ NA PODZIM?",["OŘÍŠKY","HOUBY","KAMENY"]]]],
  ["DĚDA MÁ TRAKTOR. TRAKTOR JE ZELENÝ. DĚDA VEZE SENO DO STODOLY. KRÁVY HO PAK SNĚDÍ.",[["JAKÝ JE TRAKTOR?",["ZELENÝ","MODRÝ","ČERVENÝ"]],["KDO SNĚDÍ SENO?",["🐄","🦊","🐧"]]]],
  ["RAKETA LETÍ DO VESMÍRU. V RAKETĚ SEDÍ KOSMONAUT KAREL. KAREL VIDÍ HVĚZDY A MĚSÍC. POTOM SE VRÁTÍ DOMŮ.",[["KDO SEDÍ V RAKETĚ?",["KAREL","PETR","DĚDA"]],["CO VIDÍ KAREL?",["HVĚZDY","RYBY","KRÁVY"]]]],
- ["MÁMA PEČE DORT. DÁ DO NĚJ JAHODY A ČOKOLÁDU. DNES MÁ TOMÁŠ NAROZENINY. JE MU SEDM LET.",[["CO PEČE MÁMA?",["DORT","CHLEBA","BUCHTY"]],["KOLIK LET JE TOMÁŠOVI?",["SEDM","PĚT","DESET"]]]],
+ ["MÁMA PEČE DORT. DÁ DO NĚJ JAHODY A ČOKOLÁDU. DNES MÁ TOMÁŠ NAROZENINY. JE MU SEDM LET.",[["CO PEČE MÁMA?",["DORT","CHLÉB","BUCHTY"]],["KOLIK LET JE TOMÁŠOVI?",["SEDM","PĚT","DESET"]]]],
  ["TUČŇÁK PEPA BYDLÍ NA LEDU. UMÍ SKVĚLE PLAVAT. LOVÍ RYBY V MOŘI. LÉTAT ALE NEUMÍ.",[["CO LOVÍ PEPA?",["RYBY","MYŠI","BROUKY"]],["CO PEPA NEUMÍ?",["LÉTAT","PLAVAT","CHODIT"]]]],
  ["V NOCI SVÍTÍ MĚSÍC. KOČKA MICKA JDE NA LOV. POD STROMEM CHYTÍ MYŠ. RÁNO SPÍ NA POLŠTÁŘI.",[["KDO JDE NA LOV?",["🐱","🐶","🦉"]],["CO CHYTÍ MICKA?",["MYŠ","RYBU","PTÁKA"]],["KDE RÁNO SPÍ?",["NA POLŠTÁŘI","NA STROMĚ","VE VODĚ"]]]],
  ["VLAK JEDE DO PRAHY. VE VLAKU SEDÍ BABIČKA. VEZE KOŠÍK S JABLKY. V PRAZE NA NI ČEKÁ VNUK JAKUB.",[["KAM JEDE VLAK?",["DO PRAHY","DO BRNA","K MOŘI"]],["CO VEZE BABIČKA?",["JABLKA","HRUŠKY","DORT"]],["KDO ČEKÁ NA BABIČKU?",["JAKUB","DĚDA","PETR"]]]]]};
+/* pravda (1) nebo ne (0) */
+const TRUTH={
+0:[["PES ŠTĚKÁ.",1],["RYBA LÉTÁ.",0],["SNÍH JE BÍLÝ.",1],["KOČKA MŇOUKÁ.",1],["AUTO MÁ NOHY.",0],["VODA JE MOKRÁ.",1],["SLON JE MALÝ.",0],["KOZA MEČÍ.",1],["HAD MÁ NOHY.",0],["SLUNCE SVÍTÍ.",1],["PES MŇOUKÁ.",0],["TRÁVA JE ZELENÁ.",1],["LED JE HORKÝ.",0],["RYBA PLAVE.",1],["LEV MÁ KOLA.",0],["MÁMA MÁ DVĚ RUCE.",1]],
+1:[["KRÁVA DÁVÁ MLÉKO.",1],["ŽÁBA UMÍ SKÁKAT.",1],["MRKEV JE MODRÁ.",0],["V ZIMĚ PADÁ SNÍH.",1],["KOČKA MÁ ČTYŘI NOHY.",1],["AUTO JEZDÍ PO VODĚ.",0],["MYŠ JE VĚTŠÍ NEŽ SLON.",0],["JAHODA JE ČERVENÁ.",1],["RYBA UMÍ PLAVAT.",1],["PTÁK MÁ KŘÍDLA.",1],["BANÁN JE MODRÝ.",0],["V NOCI SVÍTÍ SLUNCE.",0],["ČLOVĚK MÁ DVĚ OČI.",1],["PES UMÍ LÉTAT.",0],["DÝNĚ ROSTE NA STROMĚ.",0],["SOVA MÁ PEŘÍ.",1]],
+2:[["TUČŇÁK BYDLÍ NA POUŠTI.",0],["ŽIRAFA MÁ DLOUHÝ KRK.",1],["VEVERKA SBÍRÁ OŘÍŠKY.",1],["RAKETA JEZDÍ PO KOLEJÍCH.",0],["LOKOMOTIVA JEZDÍ PO KOLEJÍCH.",1],["TÝDEN MÁ SEDM DNÍ.",1],["V LÉTĚ JE VENKU ZIMA.",0],["DINOSAURUS JE MALÝ BROUK.",0],["BERUŠKA MÁ TEČKY.",1],["ČOKOLÁDA JE SLADKÁ.",1],["CITRON JE SLADKÝ.",0],["PAVOUK MÁ OSM NOHOU.",1],["MOTÝL MÁ KŘÍDLA.",1],["ZEBRA MÁ PRUHY.",1],["V LEDNICI JE HORKO.",0],["RYBY BYDLÍ NA STROMECH.",0]]};
+/* doplň slovo: [věta s _, [správně, špatně, špatně]] */
+const FILL={
+0:[["PES _.",["ŠTĚKÁ","MŇOUKÁ","MEČÍ"]],["KOČKA _.",["MŇOUKÁ","ŠTĚKÁ","BUČÍ"]],["RYBA _.",["PLAVE","LÉTÁ","ŠTĚKÁ"]],["KRÁVA _.",["BUČÍ","MŇOUKÁ","ŠTĚKÁ"]],["MÁMA PEČE _.",["DORT","AUTO","LES"]],["TÁTA ŘÍDÍ _.",["AUTO","DORT","SÝR"]],["SNÍH JE _.",["BÍLÝ","MODRÝ","ZELENÝ"]],["SOVA _.",["HOUKÁ","ŠTĚKÁ","BUČÍ"]],["PTÁK _.",["LÉTÁ","ŠTĚKÁ","BUČÍ"]],["TRÁVA JE _.",["ZELENÁ","MODRÁ","ČERNÁ"]],["KOZA _.",["MEČÍ","ŠTĚKÁ","MŇOUKÁ"]],["V LESE ROSTE _.",["STROM","AUTO","DORT"]]],
+1:[["KRÁVA DÁVÁ _.",["MLÉKO","VEJCE","MED"]],["SLEPICE SNESLA _.",["VEJCE","MLÉKO","MED"]],["VČELA DĚLÁ _.",["MED","MLÉKO","SÝR"]],["V ZIMĚ PADÁ _.",["SNÍH","LISTÍ","TRÁVA"]],["NA NEBI SVÍTÍ _.",["SLUNCE","RYBA","AUTO"]],["MÁMA VAŘÍ _.",["POLÉVKU","AUTO","BOTU"]],["TÁTA ČTE _.",["KNIHU","MRKEV","MÍČ"]],["RYBA PLAVE V _.",["RYBNÍCE","OBLACÍCH","AUTĚ"]],["BERUŠKA JE _.",["ČERVENÁ","MODRÁ","ZELENÁ"]],["V NOCI SVÍTÍ _.",["MĚSÍC","SLUNCE","DUHA"]],["ŽÁBA UMÍ _.",["SKÁKAT","LÉTAT","ČÍST"]],["PEJSEK MÁ ČTYŘI _.",["NOHY","KŘÍDLA","KOLA"]]],
+2:[["VEVERKA SBÍRÁ NA ZIMU _.",["OŘÍŠKY","KAMENY","PAPÍRY"]],["KDYŽ PRŠÍ, VEZMU SI _.",["DEŠTNÍK","PLAVKY","SÁNĚ"]],["LOKOMOTIVA JEZDÍ PO _.",["KOLEJÍCH","VODĚ","OBLOZE"]],["RAKETA LETÍ DO _.",["VESMÍRU","SKLEPA","RYBNÍKA"]],["V LÉTĚ SE KOUPEME V _.",["RYBNÍCE","LEDNICI","SKŘÍNI"]],["ZEBRA MÁ ČERNOBÍLÉ _.",["PRUHY","PUNTÍKY","PEŘÍ"]],["MOTÝL MÁ BAREVNÁ _.",["KŘÍDLA","KOLA","OKNA"]],["PAVOUK PLETE _.",["SÍŤ","SVETR","DORT"]],["NA PODZIM PADÁ ZE STROMŮ _.",["LISTÍ","SNÍH","MLÉKO"]],["DĚDA JEDE NA POLE S _.",["TRAKTOREM","PONOŽKOU","DORTEM"]],["V NOCI NA OBLOZE SVÍTÍ _.",["HVĚZDY","DUHA","SLUNCE"]],["TUČŇÁK BYDLÍ NA _.",["LEDU","POUŠTI","STROMĚ"]]]};
 const KEYS="A Á B C Č D Ď E É Ě F G H CH I Í J K L M N Ň O Ó P R Ř S Š T Ť U Ú Ů V Y Ý Z Ž".split(" ");
 const isPic=s=>/\p{Extended_Pictographic}/u.test(s);
 const STK=["🦊","🐼","🐨","🦁","🐯","🐸","🐵","🦄","🐙","🦖","🐳","🦔","🐢","🦩","🐝","🦒","🐧","🦋","🐬","🦉","🐞","🐿️","🦜","🐘","🐻","🐰","🐹","🦭","🐠","🦚"];
 const STEP=30, ROUND=8;
 const PRAISE=["Výborně!","Super!","Bezva!","Paráda!","Skvělé!","Jsi šikula!","Hurá!","Přesně tak!"];
 const MODES={
- find:{ic:"🔎",t:"Najdi slovo",d:"Podívej se na obrázek a najdi správně napsané slovo."},
  read:{ic:"🖼️",t:"Přečti a ukaž",d:"Přečti slovo a ťukni na obrázek."},
+ find:{ic:"🔎",t:"Najdi slovo",d:"Podívej se na obrázek a najdi správně napsané slovo."},
  build:{ic:"🧩",t:"Slož slovo",d:"Poskládej slovo z písmen."},
+ write:{ic:"✏️",t:"Píšu slovo",d:"Napiš slovo k obrázku na klávesnici."},
  aloud:{ic:"🗣️",t:"Čtu nahlas",d:"Přečti slovo nahlas, rodič potvrdí."},
  sent:{ic:"📜",t:"Čtu věty",d:"Přečti krátkou větu a ťukni na obrázek."},
- story:{ic:"📚",t:"Příběhy",d:"Přečti krátký příběh a odpověz na otázky."},
- write:{ic:"✏️",t:"Píšu slovo",d:"Napiš slovo k obrázku na klávesnici."}};
+ truth:{ic:"🤔",t:"Pravda, nebo ne?",d:"Přečti větu a rozhodni, jestli je pravdivá."},
+ fill:{ic:"🧷",t:"Doplň slovo",d:"Vyber slovo, které do věty patří."},
+ story:{ic:"📚",t:"Příběhy",d:"Přečti krátký příběh a odpověz na otázky."}};
 
 const $=s=>document.querySelector(s), app=$("#app");
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -210,7 +264,7 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 
 /* ---------- uložení ---------- */
 const KEY="ctecilouka-v1";
-const S={points:0,st:0,upper:true,sound:true,level:1,rounds:0};
+const S={points:0,st:0,upper:true,sound:true,level:0,rounds:0};
 const load=d=>{if(d&&typeof d==="object")for(const k in S)if(k in d)S[k]=d[k]};
 try{load(JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -234,7 +288,7 @@ const sfx={
  sticker(){for(let i=0;i<10;i++)tone(1100+i*140,.3+i*.045,.12,"sine",.07)}};
 
 /* ---------- český hlas: nahrané slabiky v hlas.mp3 ---------- */
-const CLIPS={"ryba":[0.353,0.528],"koza":[1.234,0.455],"ruka":[2.042,0.588],"noha":[2.982,0.498],"lama":[3.833,0.455],"voda":[4.641,0.512],"káva":[5.505,0.594],"sova":[6.453,0.487],"kolo":[7.292,0.453],"pero":[8.098,0.459],"růže":[8.91,0.496],"bota":[9.76,0.602],"auto":[10.715,0.559],"dýně":[11.627,0.536],"lupa":[12.516,0.556],"víla":[13.425,0.469],"mucha":[14.247,0.53],"žába":[15.13,0.604],"sáně":[16.086,0.549],"pila":[16.988,0.435],"lodě":[17.776,0.53],"věže":[18.659,0.496],"mísa":[19.508,0.615],"koně":[20.476,0.49],"hora":[21.32,0.514],"duha":[22.187,0.49],"noty":[23.029,0.572],"moře":[23.954,0.529],"koruna":[24.836,0.592],"jahoda":[25.781,0.716],"hodiny":[26.85,0.634],"žirafa":[27.837,0.759],"raketa":[28.949,0.743],"čepice":[30.045,0.74],"banán":[31.138,0.7],"meloun":[32.191,0.681],"domek":[33.225,0.64],"koník":[34.218,0.66],"měsíc":[35.23,0.682],"kráva":[36.265,0.685],"prase":[37.303,0.592],"kniha":[38.248,0.551],"zebra":[39.152,0.639],"buben":[40.144,0.621],"motýl":[41.117,0.648],"peníze":[42.118,0.668],"veverka":[43.139,0.772],"beruška":[44.264,0.73],"telefon":[45.347,0.778],"balón":[46.478,0.593],"dinosaurus":[47.424,0.995],"pavouk":[48.772,0.653],"tučňák":[49.778,0.828],"sluníčko":[50.959,0.841],"kočka":[52.153,0.579],"pejsek":[53.085,0.74],"myška":[54.177,0.626],"liška":[55.156,0.657],"lokomotiva":[56.166,0.976],"košile":[57.495,0.686],"kámen":[58.534,0.672],"koloběžka":[59.559,0.822],"papoušek":[60.734,0.903],"traktor":[61.99,0.791],"letadlo":[63.134,0.714],"okurka":[64.201,0.686],"pomeranč":[65.24,0.761],"čokoláda":[66.354,0.859]};
+const CLIPS={"pes":[0.353,0.511],"les":[1.217,0.542],"oko":[2.111,0.483],"míč":[2.948,0.582],"dům":[3.883,0.421],"sýr":[4.657,0.46],"lev":[5.47,0.547],"vlk":[6.37,0.538],"nos":[7.261,0.578],"ucho":[8.192,0.454],"máma":[8.999,0.551],"táta":[9.903,0.572],"auto":[35.201,0.546],"voda":[29.196,0.526],"ryba":[24.894,0.513],"koza":[25.759,0.478],"sova":[30.989,0.518],"lama":[28.373,0.47],"dort":[15.981,0.558],"zub":[16.892,0.502],"klíč":[17.747,0.541],"had":[18.641,0.526],"mrak":[19.52,0.601],"loď":[20.474,0.441],"kost":[21.269,0.531],"slon":[22.153,0.527],"šála":[23.033,0.566],"mléko":[23.953,0.588],"ruka":[26.59,0.554],"noha":[27.497,0.523],"káva":[30.075,0.562],"kolo":[31.861,0.445],"pero":[32.659,0.441],"růže":[33.452,0.476],"bota":[34.282,0.566],"dýně":[36.1,0.554],"lupa":[37.007,0.608],"víla":[37.968,0.46],"mucha":[38.781,0.506],"žába":[39.64,0.589],"sáně":[40.583,0.559],"pila":[41.495,0.459],"loďka":[42.307,0.628],"věže":[43.288,0.53],"mísa":[44.171,0.621],"kůň":[45.145,0.419],"hora":[45.917,0.474],"duha":[46.744,0.487],"noty":[47.584,0.551],"moře":[48.488,0.541],"koruna":[49.382,0.575],"jahoda":[50.311,0.729],"hodiny":[51.393,0.598],"žirafa":[52.344,0.746],"raketa":[53.443,0.735],"čepice":[54.531,0.724],"banán":[55.608,0.657],"meloun":[56.617,0.708],"domek":[57.678,0.612],"koník":[58.643,0.621],"měsíc":[59.617,0.698],"kráva":[60.668,0.685],"prase":[61.706,0.602],"kniha":[62.661,0.542],"zebra":[63.556,0.625],"buben":[64.534,0.645],"motýl":[65.531,0.687],"peníze":[66.571,0.668],"veverka":[67.592,0.787],"beruška":[68.731,0.75],"telefon":[69.834,0.806],"balónek":[70.993,0.824],"dinosaurus":[72.17,1.029],"pavouk":[73.552,0.616],"tučňák":[74.522,0.83],"sluníčko":[75.704,0.821],"kočka":[76.878,0.587],"pejsek":[77.819,0.736],"myška":[78.908,0.632],"liška":[79.893,0.658],"lokomotiva":[80.904,0.921],"košile":[82.178,0.68],"kámen":[83.211,0.663],"koloběžka":[84.227,0.809],"papoušek":[85.388,0.91],"traktor":[86.651,0.843],"letadlo":[87.846,0.702],"okurka":[88.901,0.703],"pomeranč":[89.957,0.761],"čokoláda":[91.071,0.879]};
 const hasTTS="speechSynthesis" in window;let voice=null,voiceBuf=null,voiceFail=false,cur=null;
 const pickVoice=()=>{try{voice=speechSynthesis.getVoices().find(v=>/^cs/i.test(v.lang))||null}catch(e){}};
 if(hasTTS){pickVoice();try{speechSynthesis.addEventListener("voiceschanged",pickVoice)}catch(e){}}
@@ -272,12 +326,14 @@ const letters=w=>w.match(/CH|./gu);
 const pool=()=>W[S.level].map(([s,e])=>{const w=s.replace(/-/g,"");return{syl:letters(w),e,w}});
 function makeTasks(mode){
  if(mode==="listen")return Array.from({length:ROUND},listenTask);
+ if(mode==="truth")return shuffle(TRUTH[S.level]).slice(0,ROUND).map(([s,a])=>({type:"truth",s,a}));
+ if(mode==="fill")return shuffle(FILL[S.level]).slice(0,ROUND).map(([s,o])=>({type:"fill",s,a:o[0],opts:shuffle(o)}));
  if(mode==="story"){const out=[];for(const[txt,qs]of shuffle(STORY[S.level]).slice(0,3))for(const[q,o]of qs)out.push({type:"story",txt,q,a:o[0],opts:shuffle(o)});return out}
  if(mode==="sent"){const sp=SENT[S.level];return shuffle(sp).slice(0,ROUND).map(([s,e])=>({type:"sent",s:s.split(" ").map(x=>x.split("-")),e,opts:shuffle([e,...shuffle(sp.map(x=>x[1]).filter(x=>x!==e)).slice(0,S.level>1?3:2)])}))}
  const all=pool(),deck=shuffle(all).slice(0,ROUND);
  return deck.map(w=>{
   if(mode==="find"){const n=S.level>1?4:3,seen=new Set([w.w]),opts=[w.syl];
-   for(let k=0;opts.length<n&&k<200;k++){const m=mutate(w.syl),j=m.join("");if(!seen.has(j)){seen.add(j);opts.push(m)}}
+   for(let k=0;opts.length<n&&k<200;k++){const m=mutate(w.syl),j=m.join("");if(!seen.has(j)&&okCz(j)){seen.add(j);opts.push(m)}}
    return{type:"find",w,opts:shuffle(opts)}}
   if(mode==="write")return{type:"write",w,typed:[],hint:0};
   if(mode==="read")return{type:"read",w,opts:shuffle([w,...shuffle(all.filter(x=>x.e!==w.e)).slice(0,S.level>1?3:2)])};
@@ -290,6 +346,8 @@ function makeTasks(mode){
 
 /* podobná slova: změní jedno písmeno ve slabice */
 const SIM={B:"PD",P:"BT",D:"TB",T:"DP",M:"N",N:"M",L:"R",R:"LŘ",Ř:"RŽ",S:"ZŠ",Z:"SŽ",Š:"SČ",Ž:"ZŠ",Č:"CŠ",C:"ČS",K:"HG",H:"K",V:"F",F:"V",J:"L",G:"K",A:"OE",E:"AI",I:"EA",Y:"EA",O:"AU",U:"OA",Á:"AÉ",Í:"IÉ",É:"EÁ",Ý:"YÉ",Ú:"UÁ",Ů:"OU",Ě:"E"};
+/* pravopisně nemožné tvary: ŘY, ČY, ŠY, ŽY, CY, JY, Ů na začátku, Ě po jiných hláskách než B P V M D T N */
+const okCz=w=>!/[ČŠŽŘCJ][YÝ]/.test(w)&&!/^Ů/.test(w)&&!/(^|[^BPVMDTN])Ě/.test(w);
 function mutate(syl){const out=[...syl],i=Math.floor(Math.random()*syl.length),s=syl[i],ch=[...s].map((c,j)=>[c,j]).filter(([c,j])=>SIM[c]&&!(c==="C"&&s[j+1]==="H")&&!(c==="H"&&s[j-1]==="C"));
  if(!ch.length)return out;const[c,j]=pick(ch),a=[...s];a[j]=pick([...SIM[c]]);out[i]=a.join("");return out}
 const sentHTML=s=>`<div class="word sent">${s.map(w=>`<span class="sw">${fmt(w.join(""))}</span>`).join("")}</div>`;
@@ -316,11 +374,12 @@ function home(){
  <p class="note" id="vnote" ${voiceFail?"":"hidden"}>Nepodařilo se načíst český hlas. Zkus stránku obnovit.</p>
  <h2>Jak těžké?</h2>
  <div class="seg">
+  <button data-lv="0" aria-pressed="${S.level==0}">Začínám: nejkratší slova a věty</button>
   <button data-lv="1" aria-pressed="${S.level==1}">Lehčí: krátká slova</button>
   <button data-lv="2" aria-pressed="${S.level==2}">Těžší: delší slova</button>
  </div>
  <h2>Vyber hru</h2>
- <div class="modes">${Object.entries(MODES).map(([k,m])=>`<button class="mode" data-mode="${k}"><span class="ic">${m.ic}</span><b>${m.t}</b><span>${m.d}</span></button>`).join("")}</div>
+ <div class="modes">${Object.entries(MODES).map(([k,m],i)=>`<button class="mode" style="--i:${i}" data-mode="${k}"><span class="ic">${m.ic}</span><b>${m.t}</b><span>${m.d}</span></button>`).join("")}</div>
  <section class="card">
   <h2>Moje nálepky: ${S.st} z ${STK.length}</h2>
   ${S.st<STK.length?`<div>Do další nálepky zbývá <b>${left}</b> ⭐</div><div class="meter"><i style="width:${pct}%"></i></div>`:`<p>Máš všechny nálepky! 🎉</p>`}
@@ -341,6 +400,10 @@ function show(){
   <div class="parent"><button class="tiny" data-act="peek">Pro rodiče</button></div>`;
  if(t.type==="find")body=`<div class="gq"><div class="pic-big">${t.w.e}</div><p class="ask">Které slovo patří k obrázku?</p></div>
   <div class="ga"><div class="opts one">${t.opts.map(o=>`<button class="opt wd" data-pick="${o.join("")}">${fmt(o.join(""))}</button>`).join("")}</div></div>`;
+ if(t.type==="truth")body=`<div class="gq"><p class="ask">Je to pravda?</p><div class="word sent">${fmt(t.s)}</div></div>
+  <div class="ga"><div class="opts yn"><button class="opt wd yes" data-pick="1">ANO 👍</button><button class="opt wd no" data-pick="0">NE 👎</button></div></div>`;
+ if(t.type==="fill")body=`<div class="gq"><p class="ask">Které slovo chybí?</p><div class="word sent"><span>${fmt(t.s).replace("_",'<span class="blank" id="blank"></span>')}</span></div></div>
+  <div class="ga"><div class="opts st one">${t.opts.map(o=>`<button class="opt wd" data-pick="${o}">${o}</button>`).join("")}</div></div>`;
  if(t.type==="story")body=`<div class="gq"><div class="story">${t.txt}</div></div>
   <div class="ga"><p class="ask">${t.q}</p><div class="opts st ${t.opts.some(isPic)?"":"one"}">${t.opts.map(o=>`<button class="opt ${isPic(o)?"pic":"wd"}" data-pick="${o}">${o}</button>`).join("")}</div></div>`;
  if(t.type==="write")body=`<div class="gq"><div class="pic-big">${t.w.e}</div>
@@ -361,9 +424,16 @@ function show(){
   <p class="parent">Přečti slovo nahlas. Hlásky spoj dohromady.</p>
   <div class="center"><button class="btn yel" data-act="help">🔊 Pomoc</button><button class="btn go" data-act="readok">✔ Přečteno!</button></div></div>`;
  app.innerHTML=`<div class="top"><button class="btn" data-act="home" aria-label="Domů">⌂</button>${dots()}<b>${G.i+1}/${G.tasks.length}</b></div>
- <section class="card game">${body}<div class="praise" id="praise"></div></section>`;
+ <section class="card game">${body}<div class="prow"><div class="mowl" id="mowl">${OWL}</div><div class="praise" id="praise"></div></div></section>`;
  if(t.type==="listen")setTimeout(()=>G&&G.tasks[G.i]===t&&say(t.ans),350)}
 
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function owl(c){const o=$("#mowl");if(!o)return;o.classList.remove("hop","nope");void o.offsetWidth;o.classList.add(c)}
+/* hvězdičky vyletí z odpovědi k počítadlu bodů */
+function flyStar(el,n){if(RM||!el)return;const a=el.getBoundingClientRect(),b=$("#pts").getBoundingClientRect(),x=a.left+a.width/2,y=a.top+a.height/2,dx=b.left+b.width/2-x,dy=b.top+b.height/2-y;
+ for(let i=0;i<Math.min(n,3);i++){const s=document.createElement("span");s.className="fly";s.textContent="⭐";s.style.left=x+"px";s.style.top=y+"px";document.body.appendChild(s);
+  const an=s.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:0},{transform:`translate(calc(-50% + ${dx*.3+(i-1)*50}px),calc(-50% + ${dy*.3-70}px)) scale(1.5)`,opacity:1,offset:.4},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.5)`,opacity:.7}],{duration:850,delay:i*110,easing:"ease-in-out",fill:"both"});
+  an.onfinish=()=>s.remove()}}
 function praise(txt,col){const p=$("#praise");if(!p)return;p.textContent=txt;p.style.color=col||"";p.classList.remove("pop");void p.offsetWidth;p.classList.add("pop")}
 
 function award(pts){
@@ -375,11 +445,11 @@ function award(pts){
 
 function correct(btn,word){
  G.lock=true;sfx.ok();if(btn)btn.classList.add("good");
- const pts=G.tries===0?3:1;award(pts);
+ const pts=G.tries===0?3:1;award(pts);owl("hop");flyStar(btn||$(".slots")||$("#qpic")||$("#praise"),pts);
  praise(pick(PRAISE)+"  +"+pts+" ⭐");
  if(word)setTimeout(()=>say(word),250);
  setTimeout(next,1900)}
-function wrong(btn){G.tries++;sfx.bad();if(btn){btn.classList.add("bad");btn.disabled=true}praise(G.tries>1?"Zkus to ještě jednou, zvládneš to!":"Skoro! Zkus jinou.","var(--soft)")}
+function wrong(btn){G.tries++;sfx.bad();owl("nope");if(btn){btn.classList.add("bad");btn.disabled=true}praise(G.tries>1?"Zkus to ještě jednou, zvládneš to!":"Skoro! Zkus jinou.","var(--soft)")}
 function next(){if(!G)return;G.i++;if(G.i>=G.tasks.length)finish();else show()}
 
 function finish(){
@@ -424,6 +494,8 @@ document.addEventListener("click",e=>{
   if(t.type==="read"||t.type==="find"){if(b.dataset.pick===t.w.w)correct(b,t.w.w);else wrong(b)}
   if(t.type==="sent"){if(b.dataset.pick===t.e)correct(b,null);else wrong(b)}
   if(t.type==="story"){if(b.dataset.pick===t.a)correct(b,null);else wrong(b)}
+  if(t.type==="truth"){if(+b.dataset.pick===t.a)correct(b,null);else wrong(b)}
+  if(t.type==="fill"){if(b.dataset.pick===t.a){const bl=$("#blank");bl.textContent=t.a;bl.classList.add("filled");correct(b,null)}else wrong(b)}
   return}
  if(t.type==="write"&&(b.dataset.key||a==="bksp"||a==="hint")){
   const n=t.w.syl.length;
@@ -433,7 +505,7 @@ document.addEventListener("click",e=>{
   for(let i=0;i<n;i++){const s=$("#slot"+i);s.textContent=t.typed[i]||"";s.classList.toggle("full",!!t.typed[i]);s.classList.remove("bad")}
   if(t.typed.length===n){
    if(t.typed.join("")===t.w.w){G.lock=true;setTimeout(()=>{G.lock=false;correct(null,t.w.w)},300)}
-   else{G.tries++;sfx.bad();const k=t.typed.findIndex((x,i)=>x!==t.w.syl[i]);
+   else{G.tries++;sfx.bad();owl("nope");const k=t.typed.findIndex((x,i)=>x!==t.w.syl[i]);
     for(let i=k;i<n;i++)$("#slot"+i).classList.add("bad");
     praise("Skoro! Červená písmena oprav.","var(--soft)");G.lock=true;
     setTimeout(()=>{G.lock=false;t.typed=t.typed.slice(0,k);for(let i=k;i<n;i++){const s=$("#slot"+i);s.textContent="";s.classList.remove("full","bad")}},1100)}}
@@ -444,7 +516,7 @@ document.addEventListener("click",e=>{
    t.got.push(x.s);b.classList.add("used");sfx.put();
    const sl=$("#slot"+pos);sl.textContent=fmt(x.s);sl.classList.add("full");
    if(t.got.length===t.w.syl.length){G.lock=true;setTimeout(()=>{G.lock=false;correct(null,t.w.w)},450)}
-  }else{G.tries++;sfx.bad();b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad");setTimeout(()=>b.classList.remove("bad"),500);praise("Tohle písmeno tam ještě nepatří.","var(--soft)")}
+  }else{G.tries++;sfx.bad();owl("nope");b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad");setTimeout(()=>b.classList.remove("bad"),500);praise("Tohle písmeno tam ještě nepatří.","var(--soft)")}
   return}
  if(b.dataset.syl!==undefined){const i=+b.dataset.syl;t.help=true;hush();say(t.w.syl[i],.7);
   b.classList.add("lit");setTimeout(()=>b.classList.remove("lit"),700);return}
